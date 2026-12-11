@@ -8,6 +8,6 @@ class AccueilController extends Controller
 {
     public function index()
 {
-    return view('welcome'); // remplacez par le nom réel de votre vue Blade
+    return view('boutique.accueil'); // remplacez par le nom réel de votre vue Blade
 }
 }
