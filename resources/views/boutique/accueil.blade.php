@@ -67,224 +67,112 @@
     </div>
     <!--================= New Collection Section End Here =================-->
 
-    <!--================= Hand Picked Section Start Here =================-->
-    <div class="rts-hand-picked-products-section">
-        <div class="container">
-            <div class="section-header section-header3 text-center">
-                <div class="wrapper">
-                    <div class="sub-content">
-                        <img class="line-1" src="{{ asset('assets/images/banner/wvbo-icon.png') }}" alt="">
-                        <span class="sub-text">Featured</span>
-                        <img class="line-2" src="{{ asset('assets/images/banner/wvbo-icon.png') }}" alt="">
-                    </div>
-                    <h2 class="title">HAND-PICKED PRODUCT</h2>
+    
+<!--================= Hand Picked Section Start Here =================-->
+<div class="rts-hand-picked-products-section">
+    <div class="container">
+
+        <div class="section-header section-header3 text-center">
+            <div class="wrapper">
+                <div class="sub-content">
+                    <img class="line-1" src="{{ asset('assets/images/banner/wvbo-icon.png') }}" alt="">
+                    <span class="sub-text">Notre sélection</span>
+                    <img class="line-2" src="{{ asset('assets/images/banner/wvbo-icon.png') }}" alt="">
                 </div>
+                <h2 class="title">NOS PRODUITS SÉLECTIONNÉS</h2>
             </div>
-            <div class="slider-div">
-                <div class="swiper rts-sixSlide-over">
-                    <div class="swiper-wrapper">
+        </div>
+
+        <div class="slider-div">
+            <div class="swiper rts-sixSlide-over">
+                <div class="swiper-wrapper">
+
+                    @forelse ($produitsSelection as $produit)
+
                         <div class="swiper-slide">
                             <div class="product-item element-item1">
-                                <a href="product-details.html" class="product-image image-hover-variations">
-                                    <div class="image-vari1 image-vari"><img
-                                            src="{{ asset('assets/images/hand-picked/slider-img8.webp') }}" alt="product-image">
+
+                                <a href="{{ route('produits.show', $produit->id) }}"
+                                   class="product-image image-hover-variations">
+
+                                    <div class="image-vari1 image-vari">
+                                        <img
+                                            src="{{ $produit->chemin_image
+                                                ? asset('storage/' . $produit->chemin_image)
+                                                : asset('assets/images/hand-picked/slider-img8.webp') }}"
+                                            alt="{{ $produit->nom }}">
                                     </div>
-                                    <div class="image-vari2 image-vari"><img
-                                            src="{{ asset('assets/images/hand-picked/slider-img8_1.webp') }}" alt="product-image">
+
+                                    <div class="image-vari2 image-vari">
+                                        <img
+                                            src="{{ $produit->chemin_image
+                                                ? asset('storage/' . $produit->chemin_image)
+                                                : asset('assets/images/hand-picked/slider-img8.webp') }}"
+                                            alt="{{ $produit->nom }}">
                                     </div>
+
                                 </a>
+
                                 <div class="bottom-content">
-                                    <a href="product-details.html" class="product-name">Underarm Smoothing Bra</a>
+
+                                    <a href="{{ route('produits.show', $produit->id) }}"
+                                       class="product-name">
+                                        {{ $produit->nom }}
+                                    </a>
+
                                     <div class="action-wrap">
-                                        <span class="price">$31.00</span>
+                                        <span class="price">
+                                            {{ number_format($produit->prix, 0, ',', ' ') }} FCFA
+                                        </span>
                                     </div>
+
                                 </div>
+
                                 <div class="quick-action-button">
                                     <div class="cta-single cta-plus">
-                                        <a href="#"><i class="rt-plus"></i></a>
+                                        <a href="{{ route('produits.show', $produit->id) }}">
+                                            <i class="rt-plus"></i>
+                                        </a>
                                     </div>
+
                                     <div class="cta-single cta-quickview">
-                                        <button class="product-details-popup-btn"><i class="far fa-eye"></i></button>
+                                        <a href="{{ route('produits.show', $produit->id) }}">
+                                            <i class="far fa-eye"></i>
+                                        </a>
                                     </div>
+
                                     <div class="cta-single cta-wishlist">
-                                        <a href="wishlist.html"><i class="far fa-heart"></i></a>
+                                        <a href="#">
+                                            <i class="far fa-heart"></i>
+                                        </a>
                                     </div>
+
                                     <div class="cta-single cta-addtocart">
-                                        <a href="cart.html"><i class="rt-basket-shopping"></i></a>
+                                        <a href="{{ route('produits.show', $produit->id) }}">
+                                            <i class="rt-basket-shopping"></i>
+                                        </a>
                                     </div>
                                 </div>
+
                             </div>
                         </div>
+
+                    @empty
+
                         <div class="swiper-slide">
-                            <div class="product-item element-item1">
-                                <a href="product-details.html" class="product-image image-hover-variations">
-                                    <div class="image-vari1 image-vari"><img
-                                            src="{{ asset('assets/images/hand-picked/slider-img11.webp') }}" alt="product-image">
-                                    </div>
-                                    <div class="image-vari2 image-vari"><img
-                                            src="{{ asset('assets/images/hand-picked/slider-img11_1.webp') }}" alt="product-image">
-                                    </div>
-                                </a>
-                                <div class="bottom-content">
-                                    <a href="product-details.html" class="product-name">Bali Underwire Bra</a>
-                                    <div class="action-wrap">
-                                        <span class="price">$31.00</span>
-                                    </div>
-                                </div>
-                                <div class="quick-action-button">
-                                    <div class="cta-single cta-plus">
-                                        <a href="#"><i class="rt-plus"></i></a>
-                                    </div>
-                                    <div class="cta-single cta-quickview">
-                                        <button class="product-details-popup-btn"><i class="far fa-eye"></i></button>
-                                    </div>
-                                    <div class="cta-single cta-wishlist">
-                                        <a href="wishlist.html"><i class="far fa-heart"></i></a>
-                                    </div>
-                                    <div class="cta-single cta-addtocart">
-                                        <a href="cart.html"><i class="rt-basket-shopping"></i></a>
-                                    </div>
-                                </div>
-                            </div>
+                            <p>Aucun produit disponible pour le moment.</p>
                         </div>
-                        <div class="swiper-slide">
-                            <div class="product-item element-item1">
-                                <a href="product-details.html" class="product-image image-hover-variations">
-                                    <div class="image-vari1 image-vari"><img
-                                            src="{{ asset('assets/images/hand-picked/slider-img1.jpg') }}" alt="product-image">
-                                    </div>
-                                    <div class="image-vari2 image-vari"><img
-                                            src="{{ asset('assets/images/hand-picked/slider-img1-1.jpg') }}" alt="product-image">
-                                    </div>
-                                </a>
-                                <div class="bottom-content">
-                                    <a href="product-details.html" class="product-name">Bali Underwire Bra</a>
-                                    <div class="action-wrap">
-                                        <span class="price">$31.00</span>
-                                    </div>
-                                </div>
-                                <div class="quick-action-button">
-                                    <div class="cta-single cta-plus">
-                                        <a href="#"><i class="rt-plus"></i></a>
-                                    </div>
-                                    <div class="cta-single cta-quickview">
-                                        <button class="product-details-popup-btn"><i class="far fa-eye"></i></button>
-                                    </div>
-                                    <div class="cta-single cta-wishlist">
-                                        <a href="wishlist.html"><i class="far fa-heart"></i></a>
-                                    </div>
-                                    <div class="cta-single cta-addtocart">
-                                        <a href="cart.html"><i class="rt-basket-shopping"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="product-item element-item1">
-                                <a href="product-details.html" class="product-image image-hover-variations">
-                                    <div class="image-vari1 image-vari"><img
-                                            src="{{ asset('assets/images/hand-picked/slider-img13.webp') }}" alt="product-image">
-                                    </div>
-                                    <div class="image-vari2 image-vari"><img
-                                            src="{{ asset('assets/images/hand-picked/slider-img13-1.webp') }}" alt="product-image">
-                                    </div>
-                                </a>
-                                <div class="bottom-content">
-                                    <a href="product-details.html" class="product-name">Bali Underwire Bra</a>
-                                    <div class="action-wrap">
-                                        <span class="price">$31.00</span>
-                                    </div>
-                                </div>
-                                <div class="quick-action-button">
-                                    <div class="cta-single cta-plus">
-                                        <a href="#"><i class="rt-plus"></i></a>
-                                    </div>
-                                    <div class="cta-single cta-quickview">
-                                        <button class="product-details-popup-btn"><i class="far fa-eye"></i></button>
-                                    </div>
-                                    <div class="cta-single cta-wishlist">
-                                        <a href="wishlist.html"><i class="far fa-heart"></i></a>
-                                    </div>
-                                    <div class="cta-single cta-addtocart">
-                                        <a href="cart.html"><i class="rt-basket-shopping"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="product-item element-item1">
-                                <a href="product-details.html" class="product-image image-hover-variations">
-                                    <div class="image-vari1 image-vari"><img
-                                            src="{{ asset('assets/images/hand-picked/slider-img7.webp') }}" alt="product-image">
-                                    </div>
-                                    <div class="image-vari2 image-vari"><img
-                                            src="{{ asset('assets/images/hand-picked/slider-img7_1.webp') }}" alt="product-image">
-                                    </div>
-                                </a>
-                                <div class="bottom-content">
-                                    <a href="product-details.html" class="product-name">Maidenform Bra</a>
-                                    <div class="action-wrap">
-                                        <span class="price">$31.00</span>
-                                    </div>
-                                </div>
-                                <div class="quick-action-button">
-                                    <div class="cta-single cta-plus">
-                                        <a href="#"><i class="rt-plus"></i></a>
-                                    </div>
-                                    <div class="cta-single cta-quickview">
-                                        <button class="product-details-popup-btn"><i class="far fa-eye"></i></button>
-                                    </div>
-                                    <div class="cta-single cta-wishlist">
-                                        <a href="wishlist.html"><i class="far fa-heart"></i></a>
-                                    </div>
-                                    <div class="cta-single cta-addtocart">
-                                        <a href="cart.html"><i class="rt-basket-shopping"></i></a>
-                                    </div>
-                                </div>
-                                <div class="product-features">
-                                    <div class="discount-tag product-tag">-38%</div>
-                                    <div class="new-tag product-tag">HOT</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="product-item element-item1">
-                                <a href="product-details.html" class="product-image image-hover-variations">
-                                    <div class="image-vari1 image-vari"><img
-                                            src="{{ asset('assets/images/hand-picked/slider-img9.webp') }}" alt="product-image">
-                                    </div>
-                                    <div class="image-vari2 image-vari"><img
-                                            src="{{ asset('assets/images/hand-picked/slider-img9_1.webp') }}" alt="product-image">
-                                    </div>
-                                </a>
-                                <div class="bottom-content">
-                                    <a href="product-details.html" class="product-name">Champion Bra</a>
-                                    <div class="action-wrap">
-                                        <span class="price">$31.00</span>
-                                    </div>
-                                </div>
-                                <div class="quick-action-button">
-                                    <div class="cta-single cta-plus">
-                                        <a href="#"><i class="rt-plus"></i></a>
-                                    </div>
-                                    <div class="cta-single cta-quickview">
-                                        <button class="product-details-popup-btn"><i class="far fa-eye"></i></button>
-                                    </div>
-                                    <div class="cta-single cta-wishlist">
-                                        <a href="wishlist.html"><i class="far fa-heart"></i></a>
-                                    </div>
-                                    <div class="cta-single cta-addtocart">
-                                        <a href="cart.html"><i class="rt-basket-shopping"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+
+                    @endforelse
+
                 </div>
             </div>
         </div>
+
     </div>
-    <!--================= Hand Picked Section End Here =================-->
+</div>
+<!--================= Hand Picked Section End Here =================-->
+
 
 
     <!--================= Deal Section Start Here =================-->
@@ -329,32 +217,53 @@
     <!--================= Deal Section End Here =================-->
 
 
-    <!--================= Featured Product Section Start Here =================-->
-    <div class="rts-featured-product-section1">
-        <div class="container">
-            <div class="rts-featured-product-section-inner">
-                <div class="section-header section-header3 text-center">
-                    <div class="wrapper">
-                        <div class="sub-content">
-                            <img class="line-1" src="{{ asset('assets/images/banner/wvbo-icon.png') }}" alt="">
-                            <span class="sub-text">Featured</span>
-                            <img class="line-2" src="{{ asset('assets/images/banner/wvbo-icon.png') }}" alt="">
-                        </div>
-                        <h2 class="title">FEATURED PRODUCT</h2>
+    
+<!--================= Featured Product Section Start Here =================-->
+<div class="rts-featured-product-section1">
+    <div class="container">
+        <div class="rts-featured-product-section-inner">
+
+            <div class="section-header section-header3 text-center">
+                <div class="wrapper">
+                    <div class="sub-content">
+                        <img class="line-1" src="{{ asset('assets/images/banner/wvbo-icon.png') }}" alt="">
+                        <span class="sub-text">À découvrir</span>
+                        <img class="line-2" src="{{ asset('assets/images/banner/wvbo-icon.png') }}" alt="">
                     </div>
+                    <h2 class="title">NOS PRODUITS VEDETTES</h2>
                 </div>
-                <div class="row">
+            </div>
+
+            <div class="row">
+
+                @forelse ($produitsVedettes as $produit)
+
                     <div class="col-xl-3 col-md-4 col-sm-6 col-12">
                         <div class="product-item element-item1">
-                            <a href="product-details.html" class="product-image image-hover-variations">
-                                <div class="image-vari1 image-vari"><img
-                                        src="{{ asset('assets/images/hand-picked/slider-img13-1.webp') }}" alt="product-image">
+
+                            <a href="{{ route('produits.show', $produit->id) }}"
+                               class="product-image image-hover-variations">
+
+                                <div class="image-vari1 image-vari">
+                                    <img
+                                        src="{{ $produit->chemin_image
+                                            ? asset('storage/' . $produit->chemin_image)
+                                            : asset('assets/images/hand-picked/slider-img13-1.webp') }}"
+                                        alt="{{ $produit->nom }}">
                                 </div>
-                                <div class="image-vari2 image-vari"><img
-                                        src="{{ asset('assets/images/hand-picked/slider-img13.webp') }}" alt="product-image">
+
+                                <div class="image-vari2 image-vari">
+                                    <img
+                                        src="{{ $produit->chemin_image
+                                            ? asset('storage/' . $produit->chemin_image)
+                                            : asset('assets/images/hand-picked/slider-img13.webp') }}"
+                                        alt="{{ $produit->nom }}">
                                 </div>
+
                             </a>
+
                             <div class="bottom-content">
+
                                 <div class="star-rating">
                                     <i class="fas fa-star"></i>
                                     <i class="fas fa-star"></i>
@@ -362,167 +271,65 @@
                                     <i class="fas fa-star"></i>
                                     <i class="fas fa-star"></i>
                                 </div>
-                                <a href="product-details.html" class="product-name">Girl's Sport Bra</a>
+
+                                <a href="{{ route('produits.show', $produit->id) }}"
+                                   class="product-name">
+                                    {{ $produit->nom }}
+                                </a>
+
                                 <div class="action-wrap">
-                                    <span class="price">$31.00</span>
+                                    <span class="price">
+                                        {{ number_format($produit->prix, 0, ',', ' ') }} FCFA
+                                    </span>
                                 </div>
+
                             </div>
+
                             <div class="quick-action-button">
+
                                 <div class="cta-single cta-plus">
-                                    <a href="#"><i class="rt-plus"></i></a>
+                                    <a href="{{ route('produits.show', $produit->id) }}">
+                                        <i class="rt-plus"></i>
+                                    </a>
                                 </div>
+
                                 <div class="cta-single cta-quickview">
-                                    <button class="product-details-popup-btn"><i class="far fa-eye"></i></button>
+                                    <a href="{{ route('produits.show', $produit->id) }}">
+                                        <i class="far fa-eye"></i>
+                                    </a>
                                 </div>
+
                                 <div class="cta-single cta-wishlist">
-                                    <a href="wishlist.html"><i class="far fa-heart"></i></a>
+                                    <a href="#">
+                                        <i class="far fa-heart"></i>
+                                    </a>
                                 </div>
+
                                 <div class="cta-single cta-addtocart">
-                                    <a href="cart.html"><i class="rt-basket-shopping"></i></a>
+                                    <a href="{{ route('produits.show', $produit->id) }}">
+                                        <i class="rt-basket-shopping"></i>
+                                    </a>
                                 </div>
+
                             </div>
+
                         </div>
                     </div>
-                    <div class="col-xl-3 col-md-4 col-sm-6 col-12">
-                        <div class="product-item element-item1">
-                            <a href="product-details.html" class="product-image image-hover-variations">
-                                <div class="image-vari1 image-vari"><img
-                                        src="{{ asset('assets/images/hand-picked/slider-img14.webp') }}" alt="product-image">
-                                </div>
-                                <div class="image-vari2 image-vari"><img
-                                        src="{{ asset('assets/images/hand-picked/slider-img14-1.webp') }}" alt="product-image">
-                                </div>
-                            </a>
-                            <div class="bottom-content">
-                                <div class="star-rating">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                </div>
-                                <a href="product-details.html" class="product-name">Girl's Sport Bra</a>
-                                <div class="action-wrap">
-                                    <span class="price">$31.00</span>
-                                </div>
-                            </div>
-                            <div class="quick-action-button">
-                                <div class="cta-single cta-plus">
-                                    <a href="#"><i class="rt-plus"></i></a>
-                                </div>
-                                <div class="cta-single cta-quickview">
-                                    <button class="product-details-popup-btn"><i class="far fa-eye"></i></button>
-                                </div>
-                                <div class="cta-single cta-wishlist">
-                                    <a href="wishlist.html"><i class="far fa-heart"></i></a>
-                                </div>
-                                <div class="cta-single cta-addtocart">
-                                    <a href="cart.html"><i class="rt-basket-shopping"></i></a>
-                                </div>
-                            </div>
-                        </div>
+
+                @empty
+
+                    <div class="col-12 text-center">
+                        <p>Aucun produit vedette disponible pour le moment.</p>
                     </div>
-                    <div class="col-xl-3 col-md-4 col-sm-6 col-12">
-                        <div class="product-item element-item2">
-                            <a href="product-details.html" class="product-image image-slider-variations">
-                                <div class="swiper productSlide">
-                                    <div class="swiper-wrapper">
-                                        <div class="swiper-slide">
-                                            <div class="image-vari1 image-vari"><img
-                                                    src="{{ asset('assets/images/hand-picked/slider-img12-1.webp') }}"
-                                                    alt="product-image">
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="image-vari2 image-vari"><img
-                                                    src="{{ asset('assets/images/hand-picked/slider-img11_1.webp') }}"
-                                                    alt="product-image">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="slider-buttons">
-                                    <div class="button-prev slider-btn"><i class="rt-arrow-left-long"></i></div>
-                                    <div class="button-next slider-btn"><i class="rt-arrow-right-long"></i></div>
-                                </div>
-                            </a>
-                            <div class="bottom-content">
-                                <div class="star-rating">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star-half-alt"></i>
-                                </div>
-                                <a href="product-details.html" class="product-name">Maidenform Bra</a>
-                                <div class="action-wrap">
-                                    <span class="price">$31.00</span>
-                                </div>
-                            </div>
-                            <div class="quick-action-button">
-                                <div class="cta-single cta-plus">
-                                    <a href="#"><i class="rt-plus"></i></a>
-                                </div>
-                                <div class="cta-single cta-quickview">
-                                    <button class="product-details-popup-btn"><i class="far fa-eye"></i></button>
-                                </div>
-                                <div class="cta-single cta-wishlist">
-                                    <a href="wishlist.html"><i class="far fa-heart"></i></a>
-                                </div>
-                                <div class="cta-single cta-addtocart">
-                                    <a href="cart.html"><i class="rt-basket-shopping"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-md-4 col-sm-6 col-12">
-                        <div class="product-item element-item1">
-                            <a href="product-details.html" class="product-image image-hover-variations">
-                                <div class="image-vari1 image-vari"><img
-                                        src="{{ asset('assets/images/hand-picked/slider-img12.webp') }}" alt="product-image">
-                                </div>
-                                <div class="image-vari2 image-vari"><img
-                                        src="{{ asset('assets/images/hand-picked/slider-img12-3.webp') }}" alt="product-image">
-                                </div>
-                            </a>
-                            <div class="bottom-content">
-                                <div class="star-rating">
-                                    <i class="far fa-star"></i>
-                                    <i class="far fa-star"></i>
-                                    <i class="far fa-star"></i>
-                                    <i class="far fa-star"></i>
-                                    <i class="far fa-star"></i>
-                                </div>
-                                <a href="product-details.html" class="product-name">Hanes Women's Bra</a>
-                                <div class="action-wrap">
-                                    <span class="price">$31.00</span>
-                                </div>
-                            </div>
-                            <div class="quick-action-button">
-                                <div class="cta-single cta-plus">
-                                    <a href="#"><i class="rt-plus"></i></a>
-                                </div>
-                                <div class="cta-single cta-quickview">
-                                    <button class="product-details-popup-btn"><i class="far fa-eye"></i></button>
-                                </div>
-                                <div class="cta-single cta-wishlist">
-                                    <a href="wishlist.html"><i class="far fa-heart"></i></a>
-                                </div>
-                                <div class="cta-single cta-addtocart">
-                                    <a href="cart.html"><i class="rt-basket-shopping"></i></a>
-                                </div>
-                            </div>
-                            <div class="product-features">
-                                <div class="discount-tag product-tag">-38%</div>
-                                <div class="new-tag product-tag">HOT</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+
+                @endforelse
+
             </div>
         </div>
     </div>
-    <!--================= Featured Product Section End Here =================-->
+</div>
+<!--================= Featured Product Section End Here =================-->
+
 
 
     <!--================= Posters Section Start Here =================-->

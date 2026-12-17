@@ -2,14 +2,10 @@
 
 namespace Database\Factories;
 
-use App\Models\Categorie;
 use App\Models\Produit;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
-/**
- * @extends Factory<Produit>
- */
 class ProduitFactory extends Factory
 {
     protected $model = Produit::class;
@@ -26,7 +22,7 @@ class ProduitFactory extends Factory
         ]);
 
         return [
-            'categorie_id' => Categorie::factory(),
+            'categorie_id' => null,
             'nom' => $nom,
             'slug' => Str::slug($nom) . '-' . fake()->unique()->numberBetween(1, 99999),
             'description' => fake()->paragraph(),
