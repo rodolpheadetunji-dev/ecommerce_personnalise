@@ -64,6 +64,15 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
 
+    Route::post('/panier/ajouter/{produit}', [PanierController::class, 'ajouter'])
+    ->name('panier.ajouter');
+
+    Route::patch('/panier/{ligne}', [PanierController::class, 'modifier'])
+    ->name('panier.modifier');
+
+    Route::delete('/panier/{ligne}', [PanierController::class, 'supprimer'])
+    ->name('panier.supprimer');
+
 });
 
 require __DIR__.'/auth.php';

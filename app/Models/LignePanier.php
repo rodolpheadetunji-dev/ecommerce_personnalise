@@ -14,14 +14,14 @@ class LignePanier extends Model
         'panier_id',
         'produit_id',
         'quantite',
-        'donnees_personnalisation',
+        'donnees_personnalisée',
     ];
 
     protected function casts(): array
     {
         return [
             'quantite' => 'integer',
-            'donnees_personnalisation' => 'array',
+            'donnees_personnalisée' => 'array',
         ];
     }
 
