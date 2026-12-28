@@ -32,7 +32,6 @@
             <div class="col-lg-6 col-md-6">
                 <div class="product-thumb">
                     <div class="product-thumb-image">
-
                         <img
                             src="{{ $produit->chemin_image
                                 ? asset('storage/' . $produit->chemin_image)
@@ -40,7 +39,6 @@
                             alt="{{ $produit->nom }}"
                             style="width: 100%; height: auto; object-fit: contain;"
                         >
-
                     </div>
                 </div>
             </div>
@@ -65,12 +63,12 @@
 
                     <div class="product-description">
                         <h5>Description</h5>
-
                         <p>
                             {{ $produit->description ?: 'Aucune description disponible pour ce produit.' }}
                         </p>
                     </div>
 
+                    <!-- Stock -->
                     <div class="product-stock">
                         @if ($produit->quantite_stock > 0)
                             <span class="text-success">
@@ -87,91 +85,110 @@
 
                     <hr>
 
-                    <!-- Options de personnalisation -->
-                    @if (!empty($produit->champs_personnalisation))
-                        <div class="product-personnalisation">
+                    <!-- Formulaire d'ajout au panier -->
+                    <form action="{{ route('panier.ajouter', $produit->id) }}"
+                          method="POST">
 
-                            <h4>Personnalisez votre produit</h4>
+                        @csrf
 
-                            @foreach ($produit->champs_personnalisation as $index => $champ)
+                        <!-- Options de personnalisation -->
+                        @if (!empty($produit->champs_personnalisation))
 
-                                <div class="mb-3">
+                            <div class="product-personnalisation">
+                                <h4>Personnalisez votre produit</h4>
 
-                                    <label class="form-label">
-                                        {{ ucfirst(str_replace('_', ' ', $champ['nom'] ?? 'Option')) }}
+                                @foreach ($produit->champs_personnalisation as $index => $champ)
 
-                                        @if (!empty($champ['obligatoire']))
-                                            <span class="text-danger">*</span>
+                                    <div class="mb-3">
+
+                                        <label class="form-label">
+                                            {{ ucfirst(str_replace('_', ' ', $champ['nom'] ?? 'Option')) }}
+
+                                            @if (!empty($champ['obligatoire']))
+                                                <span class="text-danger">*</span>
+                                            @endif
+                                        </label>
+
+                                        @if (($champ['type'] ?? 'text') === 'select')
+
+                                            <select
+                                                class="form-control"
+                                                name="personnalisations[{{ $index }}]"
+                                                @required(!empty($champ['obligatoire']))
+                                            >
+                                                <option value="">Choisir une option</option>
+
+                                                @foreach (($champ['options'] ?? []) as $option)
+                                                    <option value="{{ $option }}"
+                                                        @selected(old("personnalisations.$index") == $option)>
+                                                        {{ $option }}
+                                                    </option>
+                                                @endforeach
+
+                                            </select>
+
+                                        @elseif (($champ['type'] ?? 'text') === 'textarea')
+
+                                            <textarea
+                                                class="form-control"
+                                                name="personnalisations[{{ $index }}]"
+                                                rows="3"
+                                                placeholder="Votre personnalisation"
+                                                @required(!empty($champ['obligatoire']))
+                                            >{{ old("personnalisations.$index") }}</textarea>
+
+                                        @else
+
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                name="personnalisations[{{ $index }}]"
+                                                value="{{ old("personnalisations.$index") }}"
+                                                placeholder="Saisissez votre personnalisation"
+                                                @required(!empty($champ['obligatoire']))
+                                            >
+
                                         @endif
-                                    </label>
 
-                                    @if (($champ['type'] ?? 'text') === 'select')
+                                    </div>
 
-                                        <select class="form-control"
-                                                name="personnalisations[{{ $index }}]">
+                                @endforeach
+                            </div>
 
-                                            <option value="">Choisir une option</option>
+                        @endif
 
-                                            @foreach (($champ['options'] ?? []) as $option)
-                                                <option value="{{ $option }}">
-                                                    {{ $option }}
-                                                </option>
-                                            @endforeach
+                        <hr>
 
-                                        </select>
+                        <!-- Quantité -->
+                        <div class="product-quantity mb-4">
 
-                                    @elseif (($champ['type'] ?? 'text') === 'textarea')
+                            <label class="form-label">Quantité</label>
 
-                                        <textarea
-                                            class="form-control"
-                                            name="personnalisations[{{ $index }}]"
-                                            rows="3"
-                                            placeholder="Votre personnalisation"></textarea>
-
-                                    @else
-
-                                        <input
-                                            type="text"
-                                            class="form-control"
-                                            name="personnalisations[{{ $index }}]"
-                                            placeholder="Saisissez votre personnalisation">
-
-                                    @endif
-
-                                </div>
-
-                            @endforeach
+                            <input
+                                type="number"
+                                name="quantite"
+                                class="form-control"
+                                value="{{ old('quantite', 1) }}"
+                                min="1"
+                                max="{{ $produit->quantite_stock }}"
+                                style="max-width: 120px;"
+                                required
+                                @disabled($produit->quantite_stock <= 0)
+                            >
 
                         </div>
-                    @endif
 
-                    <hr>
-
-                    <!-- Quantité -->
-                    <div class="product-quantity mb-4">
-                        <label class="form-label">Quantité</label>
-
-                        <input
-                            type="number"
-                            class="form-control"
-                            value="1"
-                            min="1"
-                            max="{{ $produit->quantite_stock }}"
-                            style="max-width: 120px;"
+                        <!-- Bouton d'ajout -->
+                        <button
+                            type="submit"
+                            class="rts-btn btn-primary"
                             @disabled($produit->quantite_stock <= 0)
                         >
-                    </div>
+                            <i class="rt-basket-shopping"></i>
+                            Ajouter au panier
+                        </button>
 
-                    <!-- Bouton panier : activation à la prochaine phase -->
-                    <button type="button"
-                            class="rts-btn btn-primary"
-                            disabled
-                            title="Fonctionnalité en cours d'intégration">
-
-                        <i class="rt-basket-shopping"></i>
-                        Ajouter au panier
-
-                    </button>
+                    </form>
 
                     <div class="mt-4">
                         <a href="{{ route('accueil') }}">

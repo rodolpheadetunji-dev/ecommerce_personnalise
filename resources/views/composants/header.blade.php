@@ -517,6 +517,7 @@
             </div>
             <!-- side-mobile-menu end -->
         </aside>
+        @if (request()->routeIs('accueil'))
         <!--================= Banner Section Start Here =================-->
         <div class="banner banner-1 bg-image">
             <div class="container">
@@ -617,4 +618,5 @@
             </div>
         </div>
         <!--================= Banner Section End Here =================-->
+        @endif
     </header>
